@@ -12,9 +12,10 @@ def calculate_attendance(total_classes, attended_classes):
     return percentage
 
 
-def display_results(name, percentage):
+def display_results(name, course, percentage):
     print("\nAttendance Summary")
     print("Student Name:", name)
+    print("Course:", course)
     print("Attendance:", round(percentage, 2), "%")
 
     if percentage >= 75:
@@ -33,21 +34,24 @@ def main():
     while name == "":
         name = input("Please enter student name: ")
 
+    course = input("Enter student course: ")
+
     try:
         total_classes = int(input("Enter total classes held: "))
         attended_classes = int(input("Enter classes attended: "))
 
         if total_classes <= 0:
             print("Total classes must be greater than zero.")
+
         elif attended_classes < 0 or attended_classes > total_classes:
             print("Invalid number of attended classes.")
+
         else:
             percentage = calculate_attendance(total_classes, attended_classes)
-            display_results(name, percentage)
+            display_results(name, course, percentage)
 
     except ValueError:
         print("Please enter valid whole numbers.")
 
 
 main()
-
